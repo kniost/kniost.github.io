@@ -76,6 +76,13 @@ Changes to the app source (app/*.ts, app/index.scss, static/index.html):
   HappyIslandDesigner · © 2020 Eugene · MIT License", with the version
   number); tapping it opens a panel with the GitHub address and the full
   text of LICENSE.txt, which is bundled into the page (webpack asset/source).
+- Saving the map image (2026-11): the map, edge and object layers are copied
+  as shapes into the saved image and the grid is borrowed for the moment,
+  instead of first drawing each layer and a copy of the grid into canvases
+  of their own. On iPhones those extra canvases could go over WebKit's
+  canvas memory limit and come out blank, leaving only the sea in the image.
+  If the image still can't be drawn, a message says so (new string in
+  en / zh-CN / zh-TW / ja) instead of saving an empty picture.
 
 Packaging changes (index.html / dist):
 - Removed: iframe-embedding block, dev-site banner and noindex script,
