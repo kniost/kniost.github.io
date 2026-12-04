@@ -1,6 +1,6 @@
 <!doctype html><html lang="en" class="no-focus-outline"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,shrink-to-fit=no,user-scalable=no,viewport-fit=cover"/><title>动森圈圈岛屿规划</title><meta name="description" content="A handy island planner for Animal Crossing: New Horizons."/><script>var isDevSite = false;</script><link rel="preload" href="./static/img/tool-color.png" as="image"/><link rel="preload" href="./static/img/tool-path.png" as="image"/><link rel="preload" href="./static/img/tool-house.png" as="image"/><link rel="preload" href="./static/img/tool-amenities.png" as="image"/><link rel="preload" href="./static/img/tool-construction.png" as="image"/><link rel="preload" href="./static/img/tool-tree.png" as="image"/><link rel="preload" href="./static/img/tool-flower.png" as="image"/><link rel="preload" href="./static/img/menu-undo.png" as="image"/><link rel="preload" href="./static/img/menu-redo.png" as="image"/><link rel="preload" href="./static/img/menu-help.png" as="image"/><link rel="preload" href="./static/img/ui-plus.png" as="image"/><link rel="preload" href="./static/img/ui-minus.png" as="image"/><link rel="preload" href="./static/img/menu-drawbrush.png" as="image"/><link rel="preload" href="./static/img/menu-drawline.png" as="image"/><link href="dist/main.css?v=1ba46331" rel="stylesheet"><script>
 (function () {
-  var APP_SCRIPTS = ["dist/vendor.bundle.js?v=699f1d78", "dist/main.bundle.js?v=b38a7fc0"];
+  var APP_SCRIPTS = ["dist/vendor.bundle.js?v=699f1d78", "dist/main.bundle.js?v=f08ff491"];
   // runs while the page is still being parsed: write the original deferred
   // script tags, so the app starts exactly as in the unmodified page
   function boot() {
@@ -10,6 +10,11 @@
   }
   function inMiniProgram() {
     return /miniProgram/i.test(navigator.userAgent) || window.__wxjs_environment === 'miniprogram';
+  }
+  // 动森圈圈安卓 / 鸿蒙 App 的 web-view（pages-more/planner 在 App 上给地址带 client=accircle-app，2026-12-03）。
+  // 门槛只是把网页访客引去小程序，不是权限控制，认个参数就够
+  function inAccircleApp() {
+    return /[?&]client=accircle-app(&|$)/.test(location.search);
   }
   // 小程序链接（公众平台生成的 wxmpurl.cn 链接，手机浏览器 / 微信里点开直接拉起小程序）
   var MINIAPP_LINK = 'https://wxmpurl.cn/ANojQtYWy1b';
@@ -41,7 +46,7 @@
     };
     if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
   }
-  if (inMiniProgram()) { boot(); return; }
+  if (inMiniProgram() || inAccircleApp()) { boot(); return; }
   if (/MicroMessenger/i.test(navigator.userAgent)) {
     // WeChat: maybe the mini-program web-view (on iOS that is only known once
     // its bridge is ready, often after page load). The app has to start with
