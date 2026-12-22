@@ -83,6 +83,18 @@ Changes to the app source (app/*.ts, app/index.scss, static/index.html):
   canvas memory limit and come out blank, leaving only the sea in the image.
   If the image still can't be drawn, a message says so (new string in
   en / zh-CN / zh-TW / ja) instead of saving an empty picture.
+- Two-finger tap (undo) and three-finger tap (redo) are removed: quick
+  pinches to zoom were taken for two-finger taps and could undo every
+  stroke back to the loaded map. Undo / redo are the buttons at the top;
+  the touch help no longer lists the taps.
+- A finger has to be down for 100 ms (as well as move 5 px) before it
+  starts drawing, so the first finger of a pinch no longer leaves a dab of
+  paint before the second one lands (paper.js patch). The stroke still
+  starts where the finger went down, and a quicker one-finger stroke is
+  still drawn when the finger lifts.
+- Autosave no longer waits for hidden placeholder objects that have no icon
+  file (airport / center in the template maps); they never finish loading,
+  so every autosave had been held back by the full 5-second wait.
 
 Packaging changes (index.html / dist):
 - Removed: iframe-embedding block, dev-site banner and noindex script,
